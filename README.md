@@ -41,9 +41,9 @@ We suggest it's a large square `.png` image (at least 512 * 512 px), but JPG is 
 
 ### Step 4: Set a cache time-to-live for your favicon (optional)
 
-The favicon images themselves are generated and cached by XP's image service. In addition, the app uses Enonic's lib-cache to cache the generated `<link>` markup and redirect URLs, and the TTL also sets the `Cache-Control: max-age` header on the `/favicon.ico` redirect responses.
+XP's image service generates the favicon image variants. Separately, in live mode, the app uses Enonic's lib-cache to cache the generated `<link>` markup and the destination image URLs for direct icon redirects. The configured TTL also sets the `Cache-Control: max-age` header on redirects to `/favicon.ico` and `/apple-touch-icon*.png`.
 
-With the time-to-live input you can change how long (in seconds) this data should be kept. If not set, both default to 1 hour.
+The TTL is in seconds and controls the app-cache expiry and the redirect response's `max-age`. If unset, it defaults to 3600 seconds (one hour).
 
 ## Open open source
 

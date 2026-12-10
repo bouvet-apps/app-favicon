@@ -4,7 +4,7 @@ const libs = {
   utils: require('/lib/utils')
 };
 
-exports.responseProcessor = function (req, res) {
+exports.responseProcessor = (req, res) => {
   const siteConfig = libs.portal.getSiteConfig();
   const imageId = siteConfig.favicon;
   const domainName = req.host;

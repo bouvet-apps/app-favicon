@@ -5,7 +5,7 @@ const libs = {
 };
 
 // Each provider instance holds one cache, rebuilt when the resolved TTL or image changes.
-const makeCacheProvider = () => {
+const createCacheProvider = () => {
   let holder = null;
   return (ttl, imageId) => {
     const resolvedTtl = ttl || libs.enums.DEFAULT_TTL;
@@ -22,7 +22,7 @@ const makeCacheProvider = () => {
     return holder.cache;
   };
 };
-exports.getRedirectCache = makeCacheProvider();
+exports.redirectUrlCacheProvider = createCacheProvider();
 
 const sizePattern = /apple-touch-icon-(\d+)x\d+/;
 exports.getSizeFromPath = (path) => {
@@ -59,10 +59,10 @@ const iconLink = (siteConfig) => {
     .join('\n');
 };
 
-const getMetaLinksCache = makeCacheProvider();
+const metaLinksCacheProvider = createCacheProvider();
 
 exports.createMetaLinks = (siteConfig, domainName, mode) => {
-  const cache = getMetaLinksCache(siteConfig.ttl, siteConfig.favicon);
+  const cache = metaLinksCacheProvider(siteConfig.ttl, siteConfig.favicon);
 
   if (mode === "live") {
     return cache.get('favicon-image-generator-cache-' + domainName, () => iconLink(siteConfig));

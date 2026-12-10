@@ -5,7 +5,7 @@ const libs = {
   utils: require('/lib/utils')
 };
 
-exports.get = function (req) {
+exports.get = (req) => {
   const siteConfig = libs.portal.getSiteConfig();
   const imageId = siteConfig.favicon;
 
@@ -19,7 +19,7 @@ exports.get = function (req) {
 
   let imageUrl;
   if (req.mode === 'live') {
-    const cache = libs.utils.getRedirectCache(ttl, imageId);
+    const cache = libs.utils.redirectUrlCacheProvider(ttl, imageId);
     imageUrl = cache.get(cacheKey, () => libs.utils.generateImageUrl(imageId, size));
   } else {
     imageUrl = libs.utils.generateImageUrl(imageId, size);
