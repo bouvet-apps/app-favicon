@@ -20,6 +20,7 @@ dependencies {
     implementation xplibs.api.core
     implementation xplibs.api.portal
     include xplibs.portal
+    include xplibs.content
     include "com.enonic.lib:lib-cache:3.0.0"
 }
 
